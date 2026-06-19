@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Wu Laoshi Admin System</title>
+    <link rel="icon" href="data:,">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/styles.css">
+  </head>
+  <body>
+    <div id="toast" class="toast" aria-live="polite"></div>
+
+    <section id="login-screen" class="login-screen">
+      <div class="login-panel">
+        <div class="brand-mark">Wu</div>
+        <p class="eyebrow">Sistem Administrasi</p>
+        <h1>Wu Laoshi Admin System</h1>
+        <p class="muted">Kelola siswa, jadwal, kehadiran, dan kwitansi les Mandarin dari satu tempat.</p>
+
+        <form id="login-form" class="form-stack">
+          <label>
+            Email
+            <input id="login-email" type="email" autocomplete="email" placeholder="admin@email.com" required>
+          </label>
+          <label>
+            Kata sandi
+            <input id="login-password" type="password" autocomplete="current-password" placeholder="Masukkan kata sandi" required>
+          </label>
+          <button class="btn btn-primary" type="submit">
+            <i data-lucide="log-in"></i>
+            Masuk
+          </button>
+          <button id="demo-login" class="btn btn-soft" type="button">
+            <i data-lucide="sparkles"></i>
+            Masuk Mode Demo
+          </button>
+          <p id="login-helper" class="form-hint"></p>
+        </form>
+      </div>
+    </section>
+
+    <div id="app-shell" class="app-shell is-hidden">
+      <aside id="sidebar" class="sidebar">
+        <div class="sidebar-head">
+          <div class="brand-mark small">Wu</div>
+          <div>
+            <strong>Wu Laoshi</strong>
+            <span>Admin System</span>
+          </div>
+        </div>
+
+        <nav class="nav-list" aria-label="Navigasi utama">
+          <button class="nav-item active" data-page="dashboard"><i data-lucide="layout-dashboard"></i>Dashboard</button>
+          <button class="nav-item" data-page="reports"><i data-lucide="bar-chart-3"></i>Laporan Massal</button>
+          <button class="nav-item" data-page="receipt"><i data-lucide="receipt-text"></i>Kwitansi</button>
+          <button class="nav-item" data-page="schedule"><i data-lucide="calendar-days"></i>Jadwal</button>
+          <button class="nav-item" data-page="new-student"><i data-lucide="user-plus"></i>Siswa Baru</button>
+          <button class="nav-item" data-page="students"><i data-lucide="users"></i>Database Siswa</button>
+          <button class="nav-item" data-page="new-group"><i data-lucide="folder-plus"></i>Input Kelompok</button>
+          <button class="nav-item" data-page="groups"><i data-lucide="folder-open"></i>Database Kelompok</button>
+        </nav>
+
+        <button id="logout-btn" class="btn btn-ghost logout" type="button">
+          <i data-lucide="log-out"></i>
+          Logout
+        </button>
+      </aside>
+
+      <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+
+      <main class="main">
+        <header class="topbar">
+          <button id="menu-toggle" class="icon-btn" type="button" aria-label="Buka navigasi">
+            <i data-lucide="menu"></i>
+          </button>
+          <div>
+            <p id="page-kicker" class="eyebrow">Dashboard</p>
+            <h2 id="page-title">Ringkasan Hari Ini</h2>
+          </div>
+          <div id="connection-pill" class="connection-pill">Demo lokal</div>
+        </header>
+
+        <section id="page-root" class="page-root"></section>
+      </main>
+    </div>
+
+    <div id="modal-root" class="modal-root is-hidden" role="dialog" aria-modal="true"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="assets/js/config.js"></script>
+    <script src="assets/js/supabaseClient.js"></script>
+    <script src="assets/js/app.js"></script>
+  </body>
+</html>
